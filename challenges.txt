@@ -1,0 +1,217 @@
+
+###################LEVEL 1######################
+CHALLENGE 1:
+let step1 = document.querySelector("#step1")
+step1.style.backgroundColor="green"
+
+CHALLENGE2:
+steps.forEach(step=>{
+    step.style.width="220px"
+})
+
+CHALLENGE 3:
+steps.forEach(step=>{
+    if(step.textContent % 2 != 0){
+        step.style.backgroundColor="red"
+    }
+})
+
+CHALLENGE 4:
+let step5=document.querySelector("#step5")
+step5.textContent="Mouad"
+
+CHALLENGE 5:
+let parentElement = document.querySelector(".staircase")
+let children = parentElement.children 
+parentElement.children[4].classList.add("ClassMouaaad")
+
+###################LEVEL 2######################
+CHALLENGE 6:
+let btn = document.createElement('Button')
+document.body.append(btn)
+btn.textContent="changer couleur"
+
+btn.addEventListener('click',e=>{
+    steps.forEach(child=>{
+        child.style.backgroundColor="green"
+    })
+})
+
+CHALLENGE 7:
+bouttonInvers.addEventListener('click',e=>{
+    parentElement.style.flexDirection="row-reverse"
+})
+
+CHALLENGE 8:
+let container = document.querySelector(".staircase")
+let btnAdd = document.createElement("Button")
+document.body.append(btnAdd)
+btnAdd.textContent="ajouter"
+let number=7
+btnAdd.addEventListener('click',e=>{
+    let newdiv = document.createElement("div")
+    container.append(newdiv)
+    newdiv.classList.add('step')
+    newdiv.textContent=`${number}`
+    number++;
+    
+})
+
+CHALLENGE 9:
+let number=1
+let steps = document.querySelectorAll(".step")
+let buttondelete = document.createElement("Button")
+document.body.append(buttondelete)
+buttondelete.textContent="delete"
+buttondelete.addEventListener('click',e=>{
+    steps[steps.length-number].remove()
+    number++;
+})
+
+######################### CHALLENGE CARDS############################
+
+CHALLENGE 1:
+function ShowAllNames(personnes){
+    
+    let personesArr=[]
+    personnes.forEach(p=>{
+        personesArr.push(p.nom)
+        
+    })
+    return personesArr;
+}
+let arrayPersonne = ShowAllN
+
+CHALLENGE 2:
+function showUniqueNationalities(personnes){
+    let arrayNationality=[];
+   
+    personnes.forEach(personne=>{
+            if(!arrayNationality.includes(personne.nationalite)){
+                arrayNationality.push(personne.nationalite)
+                
+        
+            }
+        
+        
+    })
+    return arrayNationality
+    
+    
+}
+showUniqueNationalities(personnes)
+
+CHALLENGE 3:
+function countMaroccan(personnes){
+    let arrayMarocain=[]
+    let numberMaroc=0;
+    personnes.forEach(per=>{
+        if(per.nationalite.toLowerCase()=="marocaine"){
+            arrayMarocain.push(per.nationalite)
+            numberMaroc=arrayMarocain.length
+        }
+    })
+    return numberMaroc;
+}
+countMaroccan(personnes)
+
+CHALLENGE 4:
+function removetunisie(personnes) {
+    let btn = document.createElement("button");
+    btn.textContent = "remove twan";
+    document.body.append(btn);
+
+    let cards = document.querySelectorAll(".card");
+    let Arraypersonnes = [];
+
+    btn.addEventListener('click', e => {
+        personnes.forEach(personne => {
+            if (personne.nationalite == "Tunisienne") {
+                Arraypersonnes.push(personne.nom);
+                console.log(Arraypersonnes);
+            }
+        });
+
+        cards.forEach(card => {
+            Arraypersonnes.forEach(per=>{
+                if (card.querySelector(".card-info h3").textContent.includes(per)) {
+                card.remove();
+            }
+            })
+            
+        });
+        
+    });
+}
+
+removetunisie(personnes);
+
+CHALLENGE 5:
+function ColorMarrocain(personnes) {
+    let btn = document.createElement("button");
+    btn.textContent = "color marocaine";
+    document.body.append(btn);
+
+    let cards = document.querySelectorAll(".card");
+    let Arraypersonnes = [];
+
+    btn.addEventListener('click', e => {
+        personnes.forEach(personne => {
+            if (personne.nationalite == "Marocaine") {
+                Arraypersonnes.push(personne.nom);
+                
+            }
+        });
+
+        cards.forEach(card => {
+            Arraypersonnes.forEach(per=>{
+                if (card.querySelector(".card-info h3").textContent.includes(per)) {
+                card.style.backgroundColor="green"
+            }
+            })
+            
+        });
+        
+    });
+}
+
+ColorMarrocain(personnes);
+
+
+CHALLENGE 6:
+
+
+
+
+CHALLENGE 7:
+
+function filtrerMaroccain(personnes){
+    let btn = document.createElement("button");
+    btn.textContent = "filtrer les marocaines";
+    document.body.append(btn);
+
+    let cards = document.querySelectorAll(".card");
+    let Arraypersonnes = [];
+
+    btn.addEventListener('click', e => {
+        personnes.forEach(personne => {
+            if (personne.nationalite != "Marocaine") {
+                Arraypersonnes.push(personne.nom);
+                
+            }
+        });
+
+        cards.forEach(card => {
+            Arraypersonnes.forEach(per=>{
+                if (card.querySelector(".card-info h3").textContent.includes(per)) {
+                card.remove();
+            }
+            })
+            
+        });
+        
+    });
+
+     
+}
+filtrerMaroccain(personnes)
